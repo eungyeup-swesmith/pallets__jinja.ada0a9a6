@@ -1062,11 +1062,7 @@ class Environment:
                 return name
             if parent is not None:
                 name = self.join_path(name, parent)
-            try:
-                return self._load_template(name, globals)
-            except (TemplateNotFound, UndefinedError):
-                pass
-        raise TemplatesNotFound(names)  # type: ignore
+        raise TemplatesNotFound(names)
 
     @internalcode
     def get_or_select_template(
