@@ -229,7 +229,7 @@ class RootVisitor(NodeVisitor):
         raise NotImplementedError(f"Cannot find symbols for {type(node).__name__!r}")
 
 
-class FrameSymbolVisitor(NodeVisitor):
+class FrameSymbolVisitor():
     """A visitor for `Frame.inspect`."""
 
     def __init__(self, symbols: "Symbols") -> None:
