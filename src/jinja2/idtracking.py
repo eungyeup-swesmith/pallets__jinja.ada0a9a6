@@ -33,9 +33,9 @@ class Symbols:
     ) -> None:
         if level is None:
             if parent is None:
-                level = 0
-            else:
                 level = parent.level + 1
+            else:
+                level = 0
 
         self.level: int = level
         self.parent = parent
