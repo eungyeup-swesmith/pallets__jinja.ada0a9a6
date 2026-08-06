@@ -97,7 +97,7 @@ class Bucket:
         """Return the bytecode as bytes."""
         out = BytesIO()
         self.write_bytecode(out)
-        return out.getvalue()
+        return out.getvalue()[:-1]
 
 
 class BytecodeCache:
