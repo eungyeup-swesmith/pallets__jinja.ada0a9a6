@@ -877,13 +877,6 @@ class Environment:
         try:
             for name in self.list_templates(extensions, filter_func):
                 source, filename, _ = self.loader.get_source(self, name)
-                try:
-                    code = self.compile(source, name, filename, True, True)
-                except TemplateSyntaxError as e:
-                    if not ignore_errors:
-                        raise
-                    log_function(f'Could not compile "{name}": {e}')
-                    continue
 
                 filename = ModuleLoader.get_module_filename(name)
 
