@@ -1633,9 +1633,6 @@ class TemplateStream:
         self.buffered = False
 
     def _buffered_generator(self, size: int) -> t.Iterator[str]:
-        buf: t.List[str] = []
-        c_size = 0
-        push = buf.append
 
         while True:
             try:
@@ -1650,6 +1647,9 @@ class TemplateStream:
             yield concat(buf)
             del buf[:]
             c_size = 0
+        buf: t.List[str] = []
+        c_size = 0
+        push = buf.append
 
     def enable_buffering(self, size: int = 5) -> None:
         """Enable buffering.  Buffer `size` items before yielding them."""
