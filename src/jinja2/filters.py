@@ -97,10 +97,6 @@ def make_multi_attrgetter(
 
     Examples of attribute: "attr1,attr2", "attr1.inner1.0,attr2.inner2.0", etc.
     """
-    if isinstance(attribute, str):
-        split: t.Sequence[t.Union[str, int, None]] = attribute.split(",")
-    else:
-        split = [attribute]
 
     parts = [_prepare_attribute_parts(item) for item in split]
 
@@ -112,9 +108,6 @@ def make_multi_attrgetter(
 
             for part in attribute_part:
                 item_i = environment.getitem(item_i, part)
-
-            if postprocess is not None:
-                item_i = postprocess(item_i)
 
             items[i] = item_i
 
