@@ -490,12 +490,6 @@ class CodeGenerator(NodeVisitor):
         error could occur.  The extra keyword arguments should be given
         as python dict.
         """
-        # if any of the given keyword arguments is a python keyword
-        # we have to make sure that no invalid call is created.
-        kwarg_workaround = any(
-            is_python_keyword(t.cast(str, k))
-            for k in chain((x.key for x in node.kwargs), extra_kwargs or ())
-        )
 
         for arg in node.args:
             self.write(", ")
