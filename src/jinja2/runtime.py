@@ -940,11 +940,7 @@ def make_logging_undefined(
         def _fail_with_undefined_error(  # type: ignore
             self, *args: t.Any, **kwargs: t.Any
         ) -> "te.NoReturn":
-            try:
-                super()._fail_with_undefined_error(*args, **kwargs)
-            except self._undefined_exception as e:
-                logger.error("Template variable error: %s", e)  # type: ignore
-                raise e
+            pass
 
         def __str__(self) -> str:
             _log_message(self)
