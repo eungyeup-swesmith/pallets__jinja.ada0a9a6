@@ -460,13 +460,6 @@ class LRUCache:
         rv._queue.extend(self._queue)
         return rv
 
-    def get(self, key: t.Any, default: t.Any = None) -> t.Any:
-        """Return an item from the cache dict or `default`"""
-        try:
-            return self[key]
-        except KeyError:
-            return default
-
     def setdefault(self, key: t.Any, default: t.Any = None) -> t.Any:
         """Set `default` if the key is not in the cache otherwise
         leave unchanged. Return the value of this key.
@@ -540,12 +533,6 @@ class LRUCache:
                 self._remove(key)
             except ValueError:
                 pass
-
-    def items(self) -> t.Iterable[t.Tuple[t.Any, t.Any]]:
-        """Return a list of items."""
-        result = [(key, self._mapping[key]) for key in list(self._queue)]
-        result.reverse()
-        return result
 
     def values(self) -> t.Iterable[t.Any]:
         """Return a list of all values."""
