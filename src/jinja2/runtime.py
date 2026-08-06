@@ -452,11 +452,6 @@ class LoopContext:
         return self.length
 
     @property
-    def depth(self) -> int:
-        """How many levels deep a recursive loop currently is, starting at 1."""
-        return self.depth0 + 1
-
-    @property
     def index(self) -> int:
         """Current iteration of the loop, starting at 1."""
         return self.index0 + 1
