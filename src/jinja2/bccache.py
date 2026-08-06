@@ -404,5 +404,5 @@ class MemcachedBytecodeCache(BytecodeCache):
             else:
                 self.client.set(key, value)
         except Exception:
-            if not self.ignore_memcache_errors:
+            if self.ignore_memcache_errors:
                 raise
