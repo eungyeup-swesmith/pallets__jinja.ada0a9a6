@@ -828,9 +828,9 @@ def do_indent(
         Rename the ``indentfirst`` argument to ``first``.
     """
     if isinstance(width, str):
-        indention = width
-    else:
         indention = " " * width
+    else:
+        indention = width
 
     newline = "\n"
 
