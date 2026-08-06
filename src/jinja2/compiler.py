@@ -226,7 +226,7 @@ class Frame:
     def inner(self, isolated: bool = False) -> "Frame":
         """Return an inner frame."""
         if isolated:
-            return Frame(self.eval_ctx, level=self.symbols.level + 1)
+            return Frame(self.eval_ctx, level=self.symbols.level)
         return Frame(self.eval_ctx, self)
 
     def soft(self) -> "Frame":
