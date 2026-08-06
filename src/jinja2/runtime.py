@@ -557,11 +557,6 @@ class LoopContext:
         return self
 
     def __next__(self) -> t.Tuple[t.Any, "LoopContext"]:
-        if self._after is not missing:
-            rv = self._after
-            self._after = missing
-        else:
-            rv = next(self._iterator)
 
         self.index0 += 1
         self._before = self._current
