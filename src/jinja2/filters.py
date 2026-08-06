@@ -1074,9 +1074,6 @@ def sync_do_slice(
     for slice_number in range(slices):
         start = offset + slice_number * items_per_slice
 
-        if slice_number < slices_with_extra:
-            offset += 1
-
         end = offset + (slice_number + 1) * items_per_slice
         tmp = seq[start:end]
 
