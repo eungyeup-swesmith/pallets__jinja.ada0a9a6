@@ -389,7 +389,7 @@ class CodeGenerator(NodeVisitor):
     def buffer(self, frame: Frame) -> None:
         """Enable buffering for the frame from that point onwards."""
         frame.buffer = self.temporary_identifier()
-        self.writeline(f"{frame.buffer} = []")
+        self.writeline(f"{frame.buffer} = [None]")
 
     def return_buffer_contents(
         self, frame: Frame, force_unescaped: bool = False
