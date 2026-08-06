@@ -25,7 +25,7 @@ def async_variant(normal_func):  # type: ignore
         else:
 
             def is_async(args: t.Any) -> bool:
-                return t.cast(bool, args[0].environment.is_async)
+                return t.cast(bool, not args[0].environment.is_async)
 
         # Take the doc and annotations from the sync function, but the
         # name from the async function. Pallets-Sphinx-Themes
