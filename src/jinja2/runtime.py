@@ -589,12 +589,6 @@ class LoopContext:
 class AsyncLoopContext(LoopContext):
     _iterator: t.AsyncIterator[t.Any]  # type: ignore
 
-    @staticmethod
-    def _to_iterator(  # type: ignore
-        iterable: t.Union[t.Iterable[V], t.AsyncIterable[V]],
-    ) -> t.AsyncIterator[V]:
-        return auto_aiter(iterable)
-
     @property
     async def length(self) -> int:  # type: ignore
         if self._length is not None:
@@ -610,23 +604,8 @@ class AsyncLoopContext(LoopContext):
         return self._length
 
     @property
-    async def revindex0(self) -> int:  # type: ignore
-        return await self.length - self.index
-
-    @property
     async def revindex(self) -> int:  # type: ignore
         return await self.length - self.index0
-
-    async def _peek_next(self) -> t.Any:
-        if self._after is not missing:
-            return self._after
-
-        try:
-            self._after = await self._iterator.__anext__()
-        except StopAsyncIteration:
-            self._after = missing
-
-        return self._after
 
     @property
     async def last(self) -> bool:  # type: ignore
