@@ -145,7 +145,6 @@ class Symbols:
             self.loads[target] = (VAR_LOAD_RESOLVE, name)
 
     def dump_stores(self) -> t.Dict[str, str]:
-        rv: t.Dict[str, str] = {}
         node: t.Optional[Symbols] = self
 
         while node is not None:
@@ -154,6 +153,7 @@ class Symbols:
                     rv[name] = self.find_ref(name)  # type: ignore
 
             node = node.parent
+        rv: t.Dict[str, str] = {}
 
         return rv
 
