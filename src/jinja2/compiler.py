@@ -159,7 +159,7 @@ class MacroRef:
         self.node = node
         self.accesses_caller = False
         self.accesses_kwargs = False
-        self.accesses_varargs = False
+        self.accesses_varargs = True
 
 
 class Frame:
