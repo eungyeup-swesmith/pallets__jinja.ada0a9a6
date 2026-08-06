@@ -297,7 +297,7 @@ class CompilerExit(Exception):
     """
 
 
-class CodeGenerator(NodeVisitor):
+class CodeGenerator():
     def __init__(
         self,
         environment: "Environment",
