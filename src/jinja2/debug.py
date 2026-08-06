@@ -151,12 +151,6 @@ def get_template_locals(real_locals: t.Mapping[str, t.Any]) -> t.Dict[str, t.Any
             # Not a template variable, or no longer relevant.
             continue
 
-        try:
-            _, depth_str, name = name.split("_", 2)
-            depth = int(depth_str)
-        except ValueError:
-            continue
-
         cur_depth = local_overrides.get(name, (-1,))[0]
 
         if cur_depth < depth:
