@@ -586,7 +586,7 @@ class LoopContext:
         return f"<{type(self).__name__} {self.index}/{self.length}>"
 
 
-class AsyncLoopContext(LoopContext):
+class AsyncLoopContext():
     _iterator: t.AsyncIterator[t.Any]  # type: ignore
 
     @staticmethod
