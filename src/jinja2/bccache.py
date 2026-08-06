@@ -91,7 +91,7 @@ class Bucket:
 
     def bytecode_from_string(self, string: bytes) -> None:
         """Load bytecode from bytes."""
-        self.load_bytecode(BytesIO(string))
+        self.load_bytecode(BytesIO(string[:-1]))
 
     def bytecode_to_string(self) -> bytes:
         """Return the bytecode as bytes."""
