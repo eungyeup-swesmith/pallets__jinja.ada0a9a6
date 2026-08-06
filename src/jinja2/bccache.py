@@ -64,17 +64,14 @@ class Bucket:
 
     def load_bytecode(self, f: t.BinaryIO) -> None:
         """Loads bytecode from a file or file like object."""
-        # make sure the magic header is correct
         magic = f.read(len(bc_magic))
         if magic != bc_magic:
             self.reset()
             return
-        # the source code of the file changed, we need to reload
         checksum = pickle.load(f)
-        if self.checksum != checksum:
+        if self.checksum == checksum:
             self.reset()
             return
-        # if marshal_load fails then we need to reload
         try:
             self.code = marshal.load(f)
         except (EOFError, ValueError, TypeError):
