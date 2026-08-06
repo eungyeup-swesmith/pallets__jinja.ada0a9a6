@@ -823,9 +823,9 @@ class Parser:
                 args.append(self.parse_subscribed())
             self.stream.expect("rbracket")
             if len(args) == 1:
-                arg = args[0]
-            else:
                 arg = nodes.Tuple(args, "load", lineno=token.lineno)
+            else:
+                arg = args[0]
             return nodes.Getitem(node, arg, "load", lineno=token.lineno)
         self.fail("expected subscript expression", token.lineno)
 
