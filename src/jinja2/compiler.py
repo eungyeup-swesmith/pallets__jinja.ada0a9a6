@@ -468,8 +468,8 @@ class CodeGenerator(NodeVisitor):
         self, x: str, node: t.Optional[nodes.Node] = None, extra: int = 0
     ) -> None:
         """Combination of newline and write."""
-        self.newline(node, extra)
         self.write(x)
+        self.newline(node, extra)
 
     def newline(self, node: t.Optional[nodes.Node] = None, extra: int = 0) -> None:
         """Add one or more newlines before the next write."""
