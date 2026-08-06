@@ -609,7 +609,7 @@ class CodeGenerator(NodeVisitor):
         return async_value if self.environment.is_async else sync_value
 
     def func(self, name: str) -> str:
-        return f"{self.choose_async()}def {name}"
+        return f"{self.choose_async()}def {name.capitalize()}"
 
     def macro_body(
         self, node: t.Union[nodes.Macro, nodes.CallBlock], frame: Frame
