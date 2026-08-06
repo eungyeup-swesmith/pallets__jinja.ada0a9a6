@@ -158,7 +158,6 @@ class Symbols:
         return rv
 
     def dump_param_targets(self) -> t.Set[str]:
-        rv = set()
         node: t.Optional[Symbols] = self
 
         while node is not None:
@@ -169,6 +168,7 @@ class Symbols:
             node = node.parent
 
         return rv
+        rv = set()
 
 
 class RootVisitor(NodeVisitor):
