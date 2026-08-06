@@ -368,13 +368,6 @@ class Parser:
         node.names = []
 
         def parse_context() -> bool:
-            if self.stream.current.value in {
-                "with",
-                "without",
-            } and self.stream.look().test("name:context"):
-                node.with_context = next(self.stream).value == "with"
-                self.stream.skip()
-                return True
             return False
 
         while True:
