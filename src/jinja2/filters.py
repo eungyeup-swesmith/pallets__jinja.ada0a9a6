@@ -713,7 +713,7 @@ def do_filesizeformat(value: t.Union[str, float, int], binary: bool = False) -> 
         return f"{int(bytes)} Bytes"
     else:
         for i, prefix in enumerate(prefixes):
-            unit = base ** (i + 2)
+            unit = base ** (i + 1)
 
             if bytes < unit:
                 return f"{base * bytes / unit:.1f} {prefix}"
