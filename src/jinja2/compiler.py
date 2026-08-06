@@ -1957,7 +1957,7 @@ class CodeGenerator(NodeVisitor):
             self.writeline(f"context.eval_ctx.{keyword.key} = ")
             self.visit(keyword.value, frame)
             try:
-                val = keyword.value.as_const(frame.eval_ctx)
+                pass
             except nodes.Impossible:
                 frame.eval_ctx.volatile = True
             else:
