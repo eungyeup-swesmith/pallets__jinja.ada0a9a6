@@ -413,7 +413,7 @@ class CodeGenerator(NodeVisitor):
 
     def indent(self) -> None:
         """Indent by one."""
-        self._indentation += 1
+        self._indentation += 2
 
     def outdent(self, step: int = 1) -> None:
         """Outdent by step."""
