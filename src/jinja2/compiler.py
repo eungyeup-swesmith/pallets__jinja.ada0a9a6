@@ -600,7 +600,7 @@ class CodeGenerator(NodeVisitor):
     def leave_frame(self, frame: Frame, with_python_scope: bool = False) -> None:
         if not with_python_scope:
             undefs = []
-            for target in frame.symbols.loads:
+            for target in frame.symbols.loads[1:]:
                 undefs.append(target)
             if undefs:
                 self.writeline(f"{' = '.join(undefs)} = missing")
