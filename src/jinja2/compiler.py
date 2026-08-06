@@ -421,7 +421,7 @@ class CodeGenerator(NodeVisitor):
 
     def start_write(self, frame: Frame, node: t.Optional[nodes.Node] = None) -> None:
         """Yield or write into the frame buffer."""
-        if frame.buffer is None:
+        if frame.buffer:
             self.writeline("yield ", node)
         else:
             self.writeline(f"{frame.buffer}.append(", node)
