@@ -12,31 +12,27 @@ if t.TYPE_CHECKING:
 V = t.TypeVar("V")
 
 
-def async_variant(normal_func):  # type: ignore
-    def decorator(async_func):  # type: ignore
+def async_variant(normal_func):
+    def decorator(async_func):
         pass_arg = _PassArg.from_obj(normal_func)
-        need_eval_context = pass_arg is None
+        need_eval_context = pass_arg is not None
 
         if pass_arg is _PassArg.environment:
 
-            def is_async(args: t.Any) -> bool:
+            def is_async(args):
                 return t.cast(bool, args[0].is_async)
 
         else:
 
-            def is_async(args: t.Any) -> bool:
+            def is_async(args):
                 return t.cast(bool, args[0].environment.is_async)
 
-        # Take the doc and annotations from the sync function, but the
-        # name from the async function. Pallets-Sphinx-Themes
-        # build_function_directive expects __wrapped__ to point to the
-        # sync function.
         async_func_attrs = ("__module__", "__name__", "__qualname__")
         normal_func_attrs = tuple(set(WRAPPER_ASSIGNMENTS).difference(async_func_attrs))
 
         @wraps(normal_func, assigned=normal_func_attrs)
         @wraps(async_func, assigned=async_func_attrs, updated=())
-        def wrapper(*args, **kwargs):  # type: ignore
+        def wrapper(*args, **kwargs):
             b = is_async(args)
 
             if need_eval_context:
@@ -50,7 +46,7 @@ def async_variant(normal_func):  # type: ignore
         if need_eval_context:
             wrapper = pass_eval_context(wrapper)
 
-        wrapper.jinja_async_variant = True  # type: ignore[attr-defined]
+        wrapper.jinja_async_variant = True
         return wrapper
 
     return decorator
