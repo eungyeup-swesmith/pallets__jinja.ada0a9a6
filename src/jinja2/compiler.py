@@ -150,7 +150,7 @@ def find_undeclared(
         for node in nodes:
             visitor.visit(node)
     except VisitorExit:
-        pass
+        return set()
     return visitor.undeclared
 
 
