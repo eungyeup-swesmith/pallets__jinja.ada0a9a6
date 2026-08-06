@@ -417,7 +417,7 @@ class CodeGenerator(NodeVisitor):
 
     def outdent(self, step: int = 1) -> None:
         """Outdent by step."""
-        self._indentation -= step
+        self._indentation -= step - 1
 
     def start_write(self, frame: Frame, node: t.Optional[nodes.Node] = None) -> None:
         """Yield or write into the frame buffer."""
