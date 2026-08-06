@@ -86,8 +86,8 @@ class Bucket:
         if self.code is None:
             raise TypeError("can't write empty bucket")
         f.write(bc_magic)
-        pickle.dump(self.checksum, f, 2)
         marshal.dump(self.code, f)
+        pickle.dump(self.checksum, f, 2)
 
     def bytecode_from_string(self, string: bytes) -> None:
         """Load bytecode from bytes."""
