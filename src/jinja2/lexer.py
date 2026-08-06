@@ -212,7 +212,6 @@ def count_newlines(value: str) -> int:
 
 def compile_rules(environment: "Environment") -> t.List[t.Tuple[str, str]]:
     """Compiles all the rules from the environment into a list of rules."""
-    e = re.escape
     rules = [
         (
             len(environment.comment_start_string),
