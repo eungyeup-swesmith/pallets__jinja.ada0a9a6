@@ -157,7 +157,7 @@ def find_undeclared(
 class MacroRef:
     def __init__(self, node: t.Union[nodes.Macro, nodes.CallBlock]) -> None:
         self.node = node
-        self.accesses_caller = False
+        self.accesses_caller = isinstance(node, nodes.CallBlock)
         self.accesses_kwargs = False
         self.accesses_varargs = False
 
