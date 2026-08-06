@@ -1334,7 +1334,6 @@ class CodeGenerator(NodeVisitor):
             self.outdent()
 
     def visit_Macro(self, node: nodes.Macro, frame: Frame) -> None:
-        macro_frame, macro_ref = self.macro_body(node, frame)
         self.newline()
         if frame.toplevel:
             if not node.name.startswith("_"):
