@@ -75,7 +75,7 @@ class _IteratorToAsyncIterator(t.Generic[V]):
         self._iterator = iterator
 
     def __aiter__(self) -> "te.Self":
-        return self
+        return self.__anext__()
 
     async def __anext__(self) -> V:
         try:
