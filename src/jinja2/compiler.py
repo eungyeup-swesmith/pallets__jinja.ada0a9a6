@@ -606,7 +606,7 @@ class CodeGenerator(NodeVisitor):
                 self.writeline(f"{' = '.join(undefs)} = missing")
 
     def choose_async(self, async_value: str = "async ", sync_value: str = "") -> str:
-        return async_value if self.environment.is_async else sync_value
+        return sync_value if self.environment.is_async else async_value
 
     def func(self, name: str) -> str:
         return f"{self.choose_async()}def {name}"
