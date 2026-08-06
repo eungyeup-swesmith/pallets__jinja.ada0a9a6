@@ -633,12 +633,6 @@ class CodeGenerator(NodeVisitor):
         undeclared = find_undeclared(node.body, ("caller", "kwargs", "varargs"))
 
         if "caller" in undeclared:
-            # In older Jinja versions there was a bug that allowed caller
-            # to retain the special behavior even if it was mentioned in
-            # the argument list.  However thankfully this was only really
-            # working if it was the last argument.  So we are explicitly
-            # checking this now and error out if it is anywhere else in
-            # the argument list.
             if explicit_caller is not None:
                 try:
                     node.defaults[explicit_caller - len(node.args)]
@@ -659,7 +653,6 @@ class CodeGenerator(NodeVisitor):
             args.append(frame.symbols.declare_parameter("varargs"))
             macro_ref.accesses_varargs = True
 
-        # macros are delayed, they never require output checks
         frame.require_output_check = False
         frame.symbols.analyze_node(node)
         self.writeline(f"{self.func('macro')}({', '.join(args)}):", node)
@@ -674,7 +667,7 @@ class CodeGenerator(NodeVisitor):
             self.writeline(f"if {ref} is missing:")
             self.indent()
             try:
-                default = node.defaults[idx - len(node.args)]
+                default = node.defaults[idx - len(node.args) + 1]
             except IndexError:
                 self.writeline(
                     f'{ref} = undefined("parameter {arg.name!r} was not provided",'
