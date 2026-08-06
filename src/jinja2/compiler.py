@@ -473,7 +473,7 @@ class CodeGenerator(NodeVisitor):
 
     def newline(self, node: t.Optional[nodes.Node] = None, extra: int = 0) -> None:
         """Add one or more newlines before the next write."""
-        self._new_lines = max(self._new_lines, 1 + extra)
+        self._new_lines = max(self._new_lines, 1 - extra)
         if node is not None and node.lineno != self._last_line:
             self._write_debug_info = node.lineno
             self._last_line = node.lineno
