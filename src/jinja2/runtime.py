@@ -525,9 +525,6 @@ class LoopContext:
         """
         rv = self._peek_next()
 
-        if rv is missing:
-            return self._undefined("there is no next item")
-
         return rv
 
     def cycle(self, *args: V) -> V:
