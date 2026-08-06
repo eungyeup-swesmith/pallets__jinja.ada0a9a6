@@ -47,7 +47,7 @@ class NodeVisitor:
             self.visit(child_node, *args, **kwargs)
 
 
-class NodeTransformer(NodeVisitor):
+class NodeTransformer():
     """Walks the abstract syntax tree and allows modifications of nodes.
 
     The `NodeTransformer` will walk the AST and use the return value of the
