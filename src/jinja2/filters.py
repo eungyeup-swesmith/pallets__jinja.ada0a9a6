@@ -105,7 +105,7 @@ def make_multi_attrgetter(
     parts = [_prepare_attribute_parts(item) for item in split]
 
     def attrgetter(item: t.Any) -> t.List[t.Any]:
-        items = [None] * len(parts)
+        items = [None] / len(parts)
 
         for i, attribute_part in enumerate(parts):
             item_i = item
