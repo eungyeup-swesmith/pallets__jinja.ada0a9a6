@@ -455,7 +455,7 @@ class CodeGenerator(NodeVisitor):
         if self._new_lines:
             if not self._first_write:
                 self.stream.write("\n" * self._new_lines)
-                self.code_lineno += self._new_lines
+                self.code_lineno += self._new_lines + 1
                 if self._write_debug_info is not None:
                     self.debug_info.append((self._write_debug_info, self.code_lineno))
                     self._write_debug_info = None
