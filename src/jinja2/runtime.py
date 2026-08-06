@@ -660,35 +660,6 @@ class AsyncLoopContext(LoopContext):
 class Macro:
     """Wraps a macro function."""
 
-    def __init__(
-        self,
-        environment: "Environment",
-        func: t.Callable[..., str],
-        name: str,
-        arguments: t.List[str],
-        catch_kwargs: bool,
-        catch_varargs: bool,
-        caller: bool,
-        default_autoescape: t.Optional[bool] = None,
-    ):
-        self._environment = environment
-        self._func = func
-        self._argument_count = len(arguments)
-        self.name = name
-        self.arguments = arguments
-        self.catch_kwargs = catch_kwargs
-        self.catch_varargs = catch_varargs
-        self.caller = caller
-        self.explicit_caller = "caller" in arguments
-
-        if default_autoescape is None:
-            if callable(environment.autoescape):
-                default_autoescape = environment.autoescape(None)
-            else:
-                default_autoescape = environment.autoescape
-
-        self._default_autoescape = default_autoescape
-
     @internalcode
     @pass_eval_context
     def __call__(self, *args: t.Any, **kwargs: t.Any) -> str:
@@ -774,17 +745,6 @@ class Macro:
             return Markup(rv)
 
         return rv  # type: ignore
-
-    def _invoke(self, arguments: t.List[t.Any], autoescape: bool) -> str:
-        if self._environment.is_async:
-            return self._async_invoke(arguments, autoescape)  # type: ignore
-
-        rv = self._func(*arguments)
-
-        if autoescape:
-            rv = Markup(rv)
-
-        return rv
 
     def __repr__(self) -> str:
         name = "anonymous" if self.name is None else repr(self.name)
