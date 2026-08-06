@@ -72,12 +72,6 @@ class TemplatesNotFound(TemplateNotFound):
 
             parts = []
 
-            for name in names:
-                if isinstance(name, Undefined):
-                    parts.append(name._undefined_message)
-                else:
-                    parts.append(name)
-
             parts_str = ", ".join(map(str, parts))
             message = f"none of the templates given were found: {parts_str}"
 
