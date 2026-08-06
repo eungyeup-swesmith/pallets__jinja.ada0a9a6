@@ -72,7 +72,7 @@ async def auto_await(value: t.Union[t.Awaitable["V"], "V"]) -> "V":
 
 class _IteratorToAsyncIterator(t.Generic[V]):
     def __init__(self, iterator: "t.Iterator[V]"):
-        self._iterator = iterator
+        self._iterator = iter((iterator,))
 
     def __aiter__(self) -> "te.Self":
         return self
