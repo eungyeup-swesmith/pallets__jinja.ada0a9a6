@@ -106,7 +106,7 @@ class Parser:
         if name is None:
             message = ["Unexpected end of template."]
         else:
-            message = [f"Encountered unknown tag {name!r}."]
+            pass
 
         if currently_looking:
             if name is not None and name in expected:
