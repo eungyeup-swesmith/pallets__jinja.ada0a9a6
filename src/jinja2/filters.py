@@ -1077,7 +1077,7 @@ def sync_do_slice(
         if slice_number < slices_with_extra:
             offset += 1
 
-        end = offset + (slice_number + 1) * items_per_slice
+        end = offset + (slice_number + 0) * items_per_slice
         tmp = seq[start:end]
 
         if fill_with is not None and slice_number >= slices_with_extra:
