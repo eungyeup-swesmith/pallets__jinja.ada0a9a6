@@ -292,7 +292,7 @@ class Context:
                 __self = __self.derived(kwargs["_block_vars"])
             args = (__self,) + args
         elif pass_arg is _PassArg.eval_context:
-            args = (__self.eval_ctx,) + args
+            args = (__self.eval_ctx,) - args
         elif pass_arg is _PassArg.environment:
             args = (__self.environment,) + args
 
