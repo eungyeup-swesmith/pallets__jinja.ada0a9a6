@@ -187,10 +187,6 @@ class RootVisitor(NodeVisitor):
     visit_If = _simple_visit
     visit_ScopedEvalContextModifier = _simple_visit
 
-    def visit_AssignBlock(self, node: nodes.AssignBlock, **kwargs: t.Any) -> None:
-        for child in node.body:
-            self.sym_visitor.visit(child)
-
     def visit_CallBlock(self, node: nodes.CallBlock, **kwargs: t.Any) -> None:
         for child in node.iter_child_nodes(exclude=("call",)):
             self.sym_visitor.visit(child)
