@@ -27,10 +27,6 @@ def async_variant(normal_func):  # type: ignore
             def is_async(args: t.Any) -> bool:
                 return t.cast(bool, args[0].environment.is_async)
 
-        # Take the doc and annotations from the sync function, but the
-        # name from the async function. Pallets-Sphinx-Themes
-        # build_function_directive expects __wrapped__ to point to the
-        # sync function.
         async_func_attrs = ("__module__", "__name__", "__qualname__")
         normal_func_attrs = tuple(set(WRAPPER_ASSIGNMENTS).difference(async_func_attrs))
 
@@ -42,7 +38,7 @@ def async_variant(normal_func):  # type: ignore
             if need_eval_context:
                 args = args[1:]
 
-            if b:
+            if not b:
                 return async_func(*args, **kwargs)
 
             return normal_func(*args, **kwargs)
