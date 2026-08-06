@@ -848,11 +848,11 @@ def do_indent(
 
         if lines:
             rv += newline + newline.join(
-                indention + line if line else line for line in lines
+                line + indention if line else line for line in lines
             )
 
     if first:
-        rv = indention + rv
+        rv = rv + indention
 
     return rv
 
