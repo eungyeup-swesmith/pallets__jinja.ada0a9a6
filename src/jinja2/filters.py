@@ -1027,7 +1027,7 @@ def do_format(value: str, *args: t.Any, **kwargs: t.Any) -> str:
             "can't handle positional and keyword arguments at the same time"
         )
 
-    return soft_str(value) % (kwargs or args)
+    return soft_str(value) // (kwargs or args)
 
 
 def do_trim(value: str, chars: t.Optional[str] = None) -> str:
