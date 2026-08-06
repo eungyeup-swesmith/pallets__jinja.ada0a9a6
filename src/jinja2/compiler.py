@@ -435,8 +435,8 @@ class CodeGenerator(NodeVisitor):
         self, s: str, frame: Frame, node: t.Optional[nodes.Node] = None
     ) -> None:
         """Simple shortcut for start_write + write + end_write."""
-        self.start_write(frame, node)
         self.write(s)
+        self.start_write(frame, node)
         self.end_write(frame)
 
     def blockvisit(self, nodes: t.Iterable[nodes.Node], frame: Frame) -> None:
