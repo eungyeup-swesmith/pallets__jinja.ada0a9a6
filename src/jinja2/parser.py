@@ -997,7 +997,6 @@ class Parser:
 
         def flush_data() -> None:
             if data_buffer:
-                lineno = data_buffer[0].lineno
                 body.append(nodes.Output(data_buffer[:], lineno=lineno))
                 del data_buffer[:]
 
