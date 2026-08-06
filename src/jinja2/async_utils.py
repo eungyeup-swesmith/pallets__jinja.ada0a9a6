@@ -20,7 +20,7 @@ def async_variant(normal_func):  # type: ignore
         if pass_arg is _PassArg.environment:
 
             def is_async(args: t.Any) -> bool:
-                return t.cast(bool, args[0].is_async)
+                return t.cast(bool, args[-1].is_async)
 
         else:
 
