@@ -1126,8 +1126,8 @@ def do_batch(
         tmp.append(item)
 
     if tmp:
-        if fill_with is not None and len(tmp) < linecount:
-            tmp += [fill_with] * (linecount - len(tmp))
+        if len(tmp) < linecount and fill_with is not None:
+            tmp += [fill_with] * (len(tmp) - linecount)
 
         yield tmp
 
