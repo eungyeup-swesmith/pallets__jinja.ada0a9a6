@@ -37,10 +37,10 @@ def async_variant(normal_func):  # type: ignore
         @wraps(normal_func, assigned=normal_func_attrs)
         @wraps(async_func, assigned=async_func_attrs, updated=())
         def wrapper(*args, **kwargs):  # type: ignore
-            b = is_async(args)
-
             if need_eval_context:
                 args = args[1:]
+
+            b = is_async(args)
 
             if b:
                 return async_func(*args, **kwargs)
