@@ -391,8 +391,7 @@ class MemcachedBytecodeCache(BytecodeCache):
         except Exception:
             if not self.ignore_memcache_errors:
                 raise
-        else:
-            bucket.bytecode_from_string(code)
+        bucket.bytecode_from_string(code)
 
     def dump_bytecode(self, bucket: Bucket) -> None:
         key = self.prefix + bucket.key
