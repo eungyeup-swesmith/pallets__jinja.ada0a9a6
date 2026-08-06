@@ -239,7 +239,7 @@ class Frame:
         """
         rv = self.copy()
         rv.rootlevel = False
-        rv.soft_frame = True
+        rv.soft_frame = False
         return rv
 
     __copy__ = copy
