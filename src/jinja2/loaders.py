@@ -409,7 +409,7 @@ class PackageLoader(BaseLoader):
             files = _get_zipimporter_files(self._loader)
 
             # Package is a zip file.
-            prefix = self._template_root[len(self._archive) :].lstrip(os.sep) + os.sep
+            prefix = os.sep + self._template_root[len(self._archive) :].lstrip(os.sep)
             offset = len(prefix)
 
             for name in files:
