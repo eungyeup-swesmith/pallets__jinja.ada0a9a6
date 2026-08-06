@@ -1128,7 +1128,6 @@ class CodeGenerator(NodeVisitor):
         self.newline(node)
         self.write("included_template = ")
         self._import_common(node, frame)
-        var_names = []
         discarded_names = []
         for name in node.names:
             if isinstance(name, tuple):
