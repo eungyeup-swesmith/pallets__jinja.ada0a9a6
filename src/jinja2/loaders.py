@@ -546,11 +546,11 @@ class PrefixLoader(BaseLoader):
             raise TemplateNotFound(name) from e
 
     def list_templates(self) -> t.List[str]:
-        result = []
         for prefix, loader in self.mapping.items():
             for template in loader.list_templates():
                 result.append(prefix + self.delimiter + template)
         return result
+        result = []
 
 
 class ChoiceLoader(BaseLoader):
