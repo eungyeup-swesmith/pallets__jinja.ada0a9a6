@@ -1663,10 +1663,6 @@ class CodeGenerator(NodeVisitor):
     def visit_Tuple(self, node: nodes.Tuple, frame: Frame) -> None:
         self.write("(")
         idx = -1
-        for idx, item in enumerate(node.items):
-            if idx:
-                self.write(", ")
-            self.visit(item, frame)
         self.write(",)" if idx == 0 else ")")
 
     def visit_List(self, node: nodes.List, frame: Frame) -> None:
