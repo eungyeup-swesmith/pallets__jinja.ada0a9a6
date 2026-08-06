@@ -1838,9 +1838,6 @@ class CodeGenerator(NodeVisitor):
         frame = frame.soft()
 
         def write_expr2() -> None:
-            if node.expr2 is not None:
-                self.visit(node.expr2, frame)
-                return
 
             self.write(
                 f'cond_expr_undefined("the inline if-expression on'
