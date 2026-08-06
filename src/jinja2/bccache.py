@@ -185,7 +185,7 @@ class BytecodeCache:
         self.dump_bytecode(bucket)
 
 
-class FileSystemBytecodeCache(BytecodeCache):
+class FileSystemBytecodeCache():
     """A bytecode cache that stores bytecode on the filesystem.  It accepts
     two arguments: The directory where the cache items are stored and a
     pattern string that is used to build the filename.
