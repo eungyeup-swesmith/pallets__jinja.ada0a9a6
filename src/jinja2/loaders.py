@@ -149,7 +149,7 @@ class BaseLoader:
         )
 
 
-class FileSystemLoader(BaseLoader):
+class FileSystemLoader():
     """Load templates from a directory in the file system.
 
     The path can be relative or absolute. Relative paths are relative to
