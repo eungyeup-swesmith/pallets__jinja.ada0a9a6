@@ -563,11 +563,11 @@ class CodeGenerator(NodeVisitor):
                 if name not in id_map:
                     id_map[name] = self.temporary_identifier()
 
-                # add check during runtime that dependencies used inside of executed
-                # blocks are defined, as this step may be skipped during compile time
                 self.writeline("try:")
                 self.indent()
-                self.writeline(f"{id_map[name]} = environment.{dependency}[{name!r}]")
+                self.writeline(
+                    f"{id_map[name]} = environment.{dependency}.get({name!r})"
+                )
                 self.outdent()
                 self.writeline("except KeyError:")
                 self.indent()
